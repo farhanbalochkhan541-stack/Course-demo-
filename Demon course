@@ -1,1 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="site-title">Rauf Pro Deal Course | All-In-One VIP Courses</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Scroll Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        dark: '#090D16',
+                        card: '#111827',
+                        gold: '#D4AF37',
+                        goldlight: '#F3E5AB',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Classic Preloader Animation */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: #090D16;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .loader-ring {
+            width: 72px;
+            height: 72px;
+            border: 3px solid rgba(212, 175, 55, 0.2);
+            border-top-color: #D4AF37;
+            border-radius: 50%;
+            animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animated Top Offer / Live Launch Bar */
+        .offer-ticker-bg {
+            background: linear-gradient(90deg, #8A6510, #D4AF37, #F3E5AB, #D4AF37, #8A6510);
+            background-size: 250% 100%;
+            animation: shimmerBar 5s linear infinite;
+        }
+        @keyframes shimmerBar {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 250% 50%; }
+        }
+        .live-pulse-dot {
+            animation: pulseGlow 1.5s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.65; }
+        }
+
+        /* Custom VIP Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #090D16; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+
+        /* Glassmorphism & Gold Glow */
+        .glass-nav {
+            background: rgba(9, 13, 22, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8018 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #B48A1E 100%);
+            transition: all 0.3s ease;
+        }
+        .gold-btn:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
+        }
+        .avatar-glow {
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.45);
+            border: 3px solid #D4AF37;
+        }
+    </style>
+</head>
+<body class="bg-dark text-gray-200 font-sans antialiased selection:bg-gold selection:text-dark">
+
+    <!-- ================= CLASSIC LOADING SCREEN ================= -->
+    <div id="preloader">
+        <div class="loader-ring mb-4"></div>
+        <h2 class="font-serif text-2xl tracking-widest gold-gradient-text font-bold animate-pulse" id="loader-brand">RAUF PRO DEAL COURSE</h2>
+        <p class="text-xs text-gray-400 tracking-widest uppercase mt-2">Loading VIP Experience...</p>
+    </div>
+
+    <!-- ================= TOP ANIMATED LIVE OFFER / LAUNCH LAYER ================= -->
+    <div id="top-announcement-bar" class="fixed top-0 left-0 right-0 z-50 offer-ticker-bg text-dark font-bold text-xs sm:text-sm py-2 px-4 shadow-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2.5 text-center">
+            <span class="inline-flex items-center gap-1.5 bg-dark text-gold px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider font-extrabold">
+                <span class="w-2 h-2 rounded-full bg-red-500 live-pulse-dot"></span>
+                <span id="announcement-badge">NEW LAUNCH</span>
+            </span>
+            <span id="announcement-text" class="tracking-wide">🔥 ALL-IN-ONE COURSE BUNDLE IS NOW LIVE AT SPECIAL PRO DEAL PRICE!</span>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav id="main-navbar" class="glass-nav fixed top-9 w-full z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center space-x-2.5">
+                    <i class="fa-solid fa-crown text-gold text-2xl"></i>
+                    <span id="nav-brand-name" class="font-serif text-lg sm:text-2xl font-bold text-white tracking-wide">Rauf Pro Deal Course</span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-gray-300 hover:text-gold transition">Home</a>
+                    <a href="#courses" class="text-sm font-medium text-gray-300 hover:text-gold transition">All-In-One Courses</a>
+                    <a href="#creator" class="text-sm font-medium text-gray-300 hover:text-gold transition">Mentor</a>
+                    <a href="#connect" class="text-sm font-medium text-gray-300 hover:text-gold transition">WhatsApp & Email</a>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center space-x-3">
+                    <a href="#courses" class="gold-btn text-dark font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full">
+                        Get Pro Deal
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="relative pt-44 pb-20 lg:pt-52 lg:pb-28 overflow-hidden">
+        <div class="absolute top-24 left-1/2 -translate-x-1/2 w-[650px] h-[650px] bg-gold/10 rounded-full blur-[125px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up" data-aos-duration="900">
+            <!-- Clean Circle Picture with Automatic Fallback -->
+            <div class="flex justify-center mb-6">
+                <img id="hero-circle-pic" src="rauf.jpg" onerror="handleImageFallback(this)" alt="Profile"
+                    class="w-32 h-32 sm:w-36 sm:h-36 rounded-full object-cover avatar-glow bg-card">
+            </div>
+
+            <span id="hero-badge" class="inline-block py-1.5 px-4 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-semibold tracking-wider uppercase mb-5">
+                ⚡ ALL-IN-ONE COURSE AVAILABLE • RAUF PRO DEAL
+            </span>
+
+            <h1 id="hero-title" class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight max-w-4xl mx-auto mb-6">
+                All-In-One Premium Courses & <span class="gold-gradient-text">Pro Deal Blueprints</span>
+            </h1>
+
+            <p id="hero-subtitle" class="text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto mb-9 leading-relaxed">
+                Get complete step-by-step mastery in one place. Built to impress, designed for real results, and backed by direct VIP guidance.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3.5">
+                <a href="#courses" class="gold-btn text-dark font-bold px-7 py-3.5 rounded-full text-sm sm:text-base shadow-lg">
+                    Explore All-In-One Courses <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                </a>
+                <a href="#" onclick="openDirectWhatsApp(event)" class="px-6 py-3.5 rounded-full bg-green-600/20 hover:bg-green-600/30 border border-green-500/50 text-green-400 font-semibold text-sm sm:text-base transition">
+                    <i class="fa-brands fa-whatsapp mr-1.5 text-lg"></i> WhatsApp Contact
+                </a>
+                <a id="hero-wa-channel-btn" href="https://whatsapp.com/channel/" target="_blank" class="px-6 py-3.5 rounded-full bg-card hover:border-gold border border-gray-700 text-white font-semibold text-sm sm:text-base transition">
+                    <i class="fa-solid fa-bullhorn text-gold mr-1.5"></i> WhatsApp Channel
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-16 pt-10 border-t border-gray-800/80">
+                <div>
+                    <h3 id="stat-students" class="text-3xl font-bold text-white">15,000+</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Students Enrolled</p>
+                </div>
+                <div>
+                    <h3 id="stat-rating" class="text-3xl font-bold text-gold">4.9/5 ★</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">VIP Rating</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold text-white">All-In-One</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Complete Access</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold text-white">24/7</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Direct Updates</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ALL-IN-ONE COURSES SECTION ================= -->
+    <section id="courses" class="py-20 bg-[#0c111d] border-y border-gray-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+                <span class="text-gold text-xs font-bold uppercase tracking-widest">All-In-One Course Available</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2 mb-4">Rauf Pro Deal <span class="gold-gradient-text">Courses</span></h2>
+                <p class="text-gray-400">Filter by category or grab the All-In-One bundle for maximum value.</p>
+            </div>
+
+            <!-- Dynamic Category Filter Buttons -->
+            <div id="category-filters" class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up"></div>
+
+            <!-- Dynamic Courses Grid -->
+            <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- ================= CREATOR / CIRCLE PROFILE SECTION ================= -->
+    <section id="creator" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-card border border-gold/30 rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center gap-8 shadow-2xl" data-aos="fade-up">
+                <img id="creator-circle-pic" src="rauf.jpg" onerror="handleImageFallback(this)" alt="Profile"
+                    class="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover avatar-glow shrink-0 bg-dark">
+                <div class="text-center md:text-left">
+                    <span class="text-xs uppercase tracking-widest text-gold font-bold">Founder & Lead Instructor</span>
+                    <h3 id="creator-name" class="font-serif text-3xl font-bold text-white mt-1 mb-2">Rauf</h3>
+                    <p class="text-sm text-gold mb-3">
+                        <i class="fa-solid fa-envelope mr-1.5"></i>
+                        <a id="creator-email-link" href="mailto:professormir341@gmail.com" class="hover:underline">professormir341@gmail.com</a>
+                    </p>
+                    <p id="creator-bio" class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">
+                        Welcome to Rauf Pro Deal Course. Every module is crafted with practical strategies, clean execution, and real-world value so you can move forward with confidence.
+                    </p>
+                    <div id="connect" class="flex flex-wrap justify-center md:justify-start gap-3">
+                        <a href="#" onclick="openDirectWhatsApp(event)" class="gold-btn text-dark font-bold text-sm px-5 py-2.5 rounded-xl">
+                            <i class="fa-brands fa-whatsapp mr-1.5"></i> Chat on WhatsApp
+                        </a>
+                        <a id="section-wa-channel-btn" href="https://whatsapp.com/channel/" target="_blank" class="bg-dark hover:border-gold border border-gray-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition">
+                            <i class="fa-solid fa-users-line text-gold mr-1.5"></i> Join WhatsApp Channel
+                        </a>
+                        <a id="section-email-btn" href="mailto:professormir341@gmail.com" class="bg-dark hover:border-gold border border-gray-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition">
+                            <i class="fa-solid fa-envelope text-gold mr-1.5"></i> Send Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-dark border-t border-gray-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-crown text-gold text-xl"></i>
+                <span id="footer-brand-name" class="font-serif text-xl font-bold text-white">Rauf Pro Deal Course</span>
+            </div>
+
+            <!-- Secret 5-Tap Trigger on Presented Text -->
+            <p onclick="handleSecretTap()" title="Presented by Rauf Frontend Developer" class="text-gray-400 text-sm font-medium cursor-pointer select-none hover:text-gold transition">
+                Presented by <span class="text-gold font-bold">Rauf Frontend Developer</span>
+            </p>
+
+            <p id="footer-email" class="text-gray-500 text-xs">
+                professormir341@gmail.com &bull; &copy; 2026 All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= COURSE CHECKOUT MODAL ================= -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-card border border-gold/40 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="text-xs uppercase tracking-widest text-gold font-bold">Rauf Pro Deal Enrollment</span>
+            <h3 id="modal-course-title" class="font-serif text-2xl font-bold text-white mt-1 mb-2">Course Title</h3>
+            <p id="modal-course-desc" class="text-gray-400 text-sm mb-6">Course description.</p>
+
+            <div class="bg-dark p-4 rounded-xl border border-gray-800 mb-6 flex justify-between items-center">
+                <div>
+                    <p class="text-xs text-gray-400">Pro Deal Price</p>
+                    <div class="flex items-baseline space-x-2">
+                        <span id="modal-course-price" class="text-2xl font-bold text-gold">$99</span>
+                        <span id="modal-course-oldprice" class="text-sm text-gray-500 line-through">$199</span>
+                    </div>
+                </div>
+                <span class="bg-green-500/10 text-green-400 text-xs px-3 py-1 rounded-full border border-green-500/20">Instant Access</span>
+            </div>
+
+            <div class="space-y-3">
+                <a id="modal-buy-link" href="#" target="_blank" class="gold-btn w-full py-3.5 rounded-xl text-dark font-bold text-center block shadow-lg">
+                    Proceed to Checkout <i class="fa-solid fa-lock ml-1"></i>
+                </a>
+                <a id="modal-whatsapp-link" href="#" target="_blank" class="w-full py-3 rounded-xl bg-green-600/20 hover:bg-green-600/30 border border-green-500/40 text-green-400 font-semibold text-sm text-center block transition">
+                    <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> Contact on WhatsApp
+                </a>
+                <a id="modal-email-link" href="mailto:professormir341@gmail.com" class="w-full py-3 rounded-xl bg-dark hover:border-gold border border-gray-700 text-gray-200 font-semibold text-sm text-center block transition">
+                    <i class="fa-solid fa-envelope text-gold mr-1.5"></i> Email Support (professormir341@gmail.com)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SECRET ADMIN SETUP / LOGIN MODAL ================= -->
+    <div id="admin-login-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-card border border-gray-700 rounded-2xl max-w-md w-full p-8 relative shadow-2xl">
+            <button onclick="closeAdminLogin()" class="absolute top-5 right-5 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <!-- First-Time Custom Password Setup View -->
+            <div id="setup-password-view" class="hidden">
+                <div class="text-center mb-6">
+                    <div class="w-14 h-14 bg-gold/15 text-gold rounded-full flex items-center justify-center mx-auto mb-3 text-2xl border border-gold/40">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-white">Set Your Secret Password</h3>
+                    <p class="text-xs text-gray-400 mt-1">Pehli baar access kar rahe hain: apni pasand ka password set karein.</p>
+                </div>
+                <form onsubmit="handleFirstPasswordSetup(event)" class="space-y-4">
+                    <input type="password" id="create-admin-pass" placeholder="Create Custom Password (min 4 chars)" required
+                        class="w-full bg-dark border border-gray-700 focus:border-gold rounded-xl px-4 py-3 text-white outline-none">
+                    <input type="password" id="confirm-admin-pass" placeholder="Confirm Custom Password" required
+                        class="w-full bg-dark border border-gray-700 focus:border-gold rounded-xl px-4 py-3 text-white outline-none">
+                    <p id="setup-error" class="text-red-400 text-xs hidden"></p>
+                    <button type="submit" class="gold-btn w-full py-3 rounded-xl text-dark font-bold">
+                        Save Password & Open Panel
+                    </button>
+                </form>
+            </div>
+
+            <!-- Normal Login View -->
+            <div id="normal-login-view">
+                <div class="text-center mb-6">
+                    <div class="w-14 h-14 bg-gold/10 text-gold rounded-full flex items-center justify-center mx-auto mb-3 text-2xl border border-gold/30">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-white">Secret Admin Access</h3>
+                    <p class="text-xs text-gray-400 mt-1">Enter your personal password to unlock full control</p>
+                </div>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <input type="password" id="admin-password-input" placeholder="Enter Your Secret Password" required
+                            class="w-full bg-dark border border-gray-700 focus:border-gold rounded-xl px-4 py-3 text-white outline-none transition">
+                        <p id="login-error" class="text-red-400 text-xs mt-2 hidden">Galat password! Dobara try karein.</p>
+                    </div>
+                    <button type="submit" class="gold-btn w-full py-3 rounded-xl text-dark font-bold">
+                        Unlock Control Panel <i class="fa-solid fa-unlock ml-1"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FULL A-TO-Z ADMIN DASHBOARD ================= -->
+    <div id="admin-dashboard" class="fixed inset-0 bg-dark z-50 hidden overflow-y-auto">
+        <div class="bg-card border-b border-gray-800 sticky top-0 z-20 px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-sliders text-gold text-xl"></i>
+                <h2 class="font-serif text-xl font-bold text-white">Rauf Pro Deal — A-to-Z Control Panel</h2>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="resetToDefault()" class="text-xs bg-red-500/10 text-red-400 border border-red-500/30 px-3 py-2 rounded-lg hover:bg-red-500/20">
+                    Reset Demo Data
+                </button>
+                <button onclick="closeAdminDashboard()" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                    Back to Live Site <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto p-6">
+            <!-- Tabs -->
+            <div class="flex flex-wrap gap-2 border-b border-gray-800 pb-4 mb-8">
+                <button onclick="switchAdminTab('tab-live-offer')" id="btn-tab-live-offer" class="admin-tab-btn bg-gold text-dark font-bold px-4 py-2.5 rounded-lg text-sm">
+                    <i class="fa-solid fa-tower-broadcast mr-1.5"></i> Top Live Offer / Launch
+                </button>
+                <button onclick="switchAdminTab('tab-courses')" id="btn-tab-courses" class="admin-tab-btn bg-card text-gray-300 hover:text-white px-4 py-2.5 rounded-lg text-sm border border-gray-800">
+                    <i class="fa-solid fa-graduation-cap mr-1.5"></i> Courses
+                </button>
+                <button onclick="switchAdminTab('tab-categories')" id="btn-tab-categories" class="admin-tab-btn bg-card text-gray-300 hover:text-white px-4 py-2.5 rounded-lg text-sm border border-gray-800">
+                    <i class="fa-solid fa-folder-tree mr-1.5"></i> Categories
+                </button>
+                <button onclick="switchAdminTab('tab-profile-wa')" id="btn-tab-profile-wa" class="admin-tab-btn bg-card text-gray-300 hover:text-white px-4 py-2.5 rounded-lg text-sm border border-gray-800">
+                    <i class="fa-solid fa-circle-user mr-1.5"></i> Circle Pic, WhatsApp & Email
+                </button>
+                <button onclick="switchAdminTab('tab-security')" id="btn-tab-security" class="admin-tab-btn bg-card text-gray-300 hover:text-white px-4 py-2.5 rounded-lg text-sm border border-gray-800">
+                    <i class="fa-solid fa-key mr-1.5"></i> Password & Hero Text
+                </button>
+            </div>
+
+            <!-- TAB 1: TOP LIVE OFFER / LAUNCH MESSAGE -->
+            <div id="tab-live-offer" class="admin-tab-content space-y-6">
+                <div class="bg-card p-6 rounded-2xl border border-gray-800 max-w-2xl">
+                    <h3 class="text-lg font-bold text-gold mb-2"><i class="fa-solid fa-bullhorn mr-1.5"></i> Top Animated Offer & New Course Live Message</h3>
+                    <p class="text-xs text-gray-400 mb-5">Jab bhi aap koi naya course launch karein ya naya message bhejein, yahan se live update karein — upar animated layer mein turant show hoga.</p>
+                    <form onsubmit="saveAnnouncement(event)" class="space-y-4">
+                        <div class="flex items-center justify-between bg-dark p-3.5 rounded-xl border border-gray-800">
+                            <span class="text-sm text-white font-medium">Show Top Animated Offer Layer</span>
+                            <input type="checkbox" id="ann-enabled" class="w-5 h-5 accent-yellow-500">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Badge Tag (e.g. NEW LAUNCH, FLASH DEAL, LIVE)</label>
+                            <input type="text" id="ann-badge" required class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Live Top Message / Offer Text</label>
+                            <input type="text" id="ann-text" required class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        </div>
+                        <button type="submit" class="gold-btn text-dark font-bold px-7 py-3 rounded-xl text-sm">
+                            Push Live to Top Bar Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB 2: MANAGE COURSES -->
+            <div id="tab-courses" class="admin-tab-content hidden space-y-8">
+                <div class="bg-card p-6 rounded-2xl border border-gray-800">
+                    <h3 class="text-lg font-bold text-gold mb-4"><i class="fa-solid fa-plus-circle mr-1"></i> Add Course / All-In-One Deal</h3>
+                    <form onsubmit="addCourse(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" id="c-title" placeholder="Course Title (e.g. All-In-One Pro Mega Bundle)" required class="bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        <select id="c-category" required class="bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm"></select>
+
+                        <input type="text" id="c-price" placeholder="Deal Price (e.g. $79)" required class="bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        <input type="text" id="c-oldprice" placeholder="Regular Price (e.g. $249)" required class="bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+
+                        <input type="url" id="c-image" placeholder="Course Thumbnail Image URL (https://...)" required class="bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        <input type="url" id="c-link" placeholder="Checkout Link (https://...)" required class="bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+
+                        <input type="text" id="c-badge" placeholder="Badge (e.g. All-In-One, Pro Deal)" class="bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        <input type="text" id="c-duration" placeholder="Details (e.g. 50+ Modules • Lifetime)" required class="bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+
+                        <textarea id="c-desc" rows="2" placeholder="Course Description..." required class="md:col-span-2 bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm"></textarea>
+
+                        <button type="submit" class="md:col-span-2 gold-btn text-dark font-bold py-3 rounded-xl text-sm">
+                            Publish Course Live
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-card p-6 rounded-2xl border border-gray-800">
+                    <h3 class="text-lg font-bold text-white mb-4">Published Courses</h3>
+                    <div id="admin-course-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: CATEGORIES -->
+            <div id="tab-categories" class="admin-tab-content hidden space-y-6">
+                <div class="bg-card p-6 rounded-2xl border border-gray-800 max-w-xl">
+                    <h3 class="text-lg font-bold text-gold mb-4">Add Category</h3>
+                    <form onsubmit="addCategory(event)" class="flex gap-3">
+                        <input type="text" id="new-category-name" placeholder="Category Name (e.g. All-In-One)" required class="flex-1 bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        <button type="submit" class="gold-btn text-dark font-bold px-6 py-2.5 rounded-xl text-sm">Add</button>
+                    </form>
+                </div>
+
+                <div class="bg-card p-6 rounded-2xl border border-gray-800 max-w-xl">
+                    <h3 class="text-lg font-bold text-white mb-4">Categories List</h3>
+                    <div id="admin-category-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: CIRCLE PICTURE, WHATSAPP CONTACT, CHANNEL & EMAIL -->
+            <div id="tab-profile-wa" class="admin-tab-content hidden">
+                <div class="bg-card p-6 rounded-2xl border border-gray-800 max-w-2xl space-y-5">
+                    <h3 class="text-lg font-bold text-gold">Circle Picture, WhatsApp, Channel & Email</h3>
+                    <form onsubmit="saveProfileAndWhatsApp(event)" class="space-y-4">
+                        <div class="bg-dark p-4 rounded-xl border border-gold/40">
+                            <label class="text-xs text-gold font-bold block mb-2">1-Click Upload Circle Picture from Gallery / Computer (100% Working):</label>
+                            <input type="file" id="upload-circle-pic" accept="image/*" onchange="handleCircleImageUpload(event)"
+                                class="w-full text-gray-300 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-gold file:text-dark cursor-pointer">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Or Circle Picture File Name / URL</label>
+                            <input type="text" id="set-circle-pic" required class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Contact Email Address</label>
+                            <input type="email" id="set-email" required class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">WhatsApp Contact Number (Country code without +, e.g. 923420804606)</label>
+                            <input type="text" id="set-whatsapp" required class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">WhatsApp Channel Link (https://whatsapp.com/channel/...)</label>
+                            <input type="url" id="set-wa-channel" required class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Bio Text</label>
+                            <textarea id="set-creator-bio" rows="2" required class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="gold-btn text-dark font-bold px-7 py-3 rounded-xl text-sm">
+                            Save Circle Pic, WhatsApp & Email Settings
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB 5: PASSWORD & HERO BRANDING -->
+            <div id="tab-security" class="admin-tab-content hidden">
+                <div class="bg-card p-6 rounded-2xl border border-gray-800 max-w-2xl space-y-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-gold mb-2">Change Your Personal Admin Password</h3>
+                        <form onsubmit="updateAdminPassword(event)" class="flex gap-3">
+                            <input type="text" id="new-admin-pass" placeholder="Enter Your New Password" required class="flex-1 bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                            <button type="submit" class="gold-btn text-dark font-bold px-6 py-2.5 rounded-xl text-sm">Update Password</button>
+                        </form>
+                    </div>
+
+                    <hr class="border-gray-800">
+
+                    <form onsubmit="saveBrandingSettings(event)" class="space-y-4">
+                        <h3 class="text-lg font-bold text-gold">Brand & Hero Texts</h3>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Site / Brand Name</label>
+                            <input type="text" id="set-brand" required class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Hero Badge</label>
+                            <input type="text" id="set-badge" required class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Main Hero Headline</label>
+                            <input type="text" id="set-hero-title" required class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Hero Subtitle</label>
+                            <textarea id="set-hero-sub" rows="2" required class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="gold-btn text-dark font-bold px-7 py-3 rounded-xl text-sm">
+                            Save Brand & Hero Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- ================= CORE JAVASCRIPT ================= -->
+    <script>
+        // Basic deterrents for casual right-click & common inspect/source shortcuts
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+
+        // Built-in VIP Golden Avatar SVG fallback (Never shows black/broken image!)
+        const BUILTIN_VIP_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#F3E5AB"/>
+                        <stop offset="50%" stop-color="#D4AF37"/>
+                        <stop offset="100%" stop-color="#8A6510"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="98" fill="#090D16" stroke="url(#g)" stroke-width="6"/>
+                <circle cx="100" cy="100" r="86" fill="none" stroke="url(#g)" stroke-width="2" opacity="0.5"/>
+                <path d="M68 62 L78 44 L100 58 L122 44 L132 62 Z" fill="url(#g)"/>
+                <text x="100" y="128" font-family="Georgia, serif" font-size="68" font-weight="bold" fill="url(#g)" text-anchor="middle">R</text>
+                <text x="100" y="158" font-family="Arial, sans-serif" font-size="13" letter-spacing="4" font-weight="bold" fill="#F3E5AB" text-anchor="middle">PRO DEAL</text>
+            </svg>
+        `);
+
+        function handleImageFallback(img) {
+            if (!img.dataset.triedAlt) {
+                img.dataset.triedAlt = "1";
+                img.src = "1796046726497.jpg";
+            } else if (!img.dataset.triedUrl) {
+                img.dataset.triedUrl = "1";
+                img.src = "https://cdn.phototourl.com/anon/2026-11-30-57eb3c8e-fc60-4030-a193-3c4782bfba34.jpg";
+            } else {
+                img.onerror = null;
+                img.src = BUILTIN_VIP_AVATAR;
+            }
+        }
+
+        const defaultData = {
+            passwordSet: false,
+            password: "",
+            email: "professormir341@gmail.com",
+            whatsapp: "923420804606",
+            waChannel: "https://whatsapp.com/channel/0029VaExampleChannel",
+            circlePic: "rauf.jpg",
+            creatorName: "Rauf",
+            creatorBio: "Welcome to Rauf Pro Deal Course. Every module is crafted with practical strategies, clean execution, and real-world value so you can move forward with confidence.",
+            announcement: {
+                enabled: true,
+                badge: "NEW LAUNCH",
+                text: "🔥 ALL-IN-ONE COURSE BUNDLE IS NOW LIVE AT SPECIAL PRO DEAL PRICE!"
+            },
+            branding: {
+                brandName: "Rauf Pro Deal Course",
+                badge: "⚡ ALL-IN-ONE COURSE AVAILABLE • RAUF PRO DEAL",
+                heroTitle: "All-In-One Premium Courses & Pro Deal Blueprints",
+                heroSub: "Get complete step-by-step mastery in one place. Built to impress, designed for real results, and backed by direct VIP guidance.",
+                statStudents: "15,000+",
+                statRating: "4.9/5 ★"
+            },
+            categories: ["All-In-One", "Pro Deal", "Digital Skills", "AI & Growth"],
+            courses: [
+                {
+                    id: 1,
+                    title: "All-In-One Pro Mega Course",
+                    category: "All-In-One",
+                    price: "$99",
+                    oldPrice: "$299",
+                    badge: "All-In-One",
+                    duration: "60+ HD Lessons • Full Access",
+                    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+                    link: "https://example.com/all-in-one",
+                    desc: "Complete all-in-one course bundle with step-by-step systems, templates, and practical blueprints."
+                },
+                {
+                    id: 2,
+                    title: "Rauf Pro Deal VIP Blueprint",
+                    category: "Pro Deal",
+                    price: "$69",
+                    oldPrice: "$199",
+                    badge: "Pro Deal",
+                    duration: "35 HD Lessons • Instant Access",
+                    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+                    link: "https://example.com/pro-deal",
+                    desc: "High-impact deal designed to help you launch, scale, and close high-value opportunities faster."
+                },
+                {
+                    id: 3,
+                    title: "AI & Modern Workflow Mastery",
+                    category: "AI & Growth",
+                    price: "$59",
+                    oldPrice: "$149",
+                    badge: "Trending",
+                    duration: "28 HD Lessons • Practical",
+                    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
+                    link: "https://example.com/ai-mastery",
+                    desc: "Master practical AI tools and smart workflows to save hours and deliver top-tier results."
+                }
+            ]
+        };
+
+        let appData = JSON.parse(localStorage.getItem('raufProDealSiteDataV6')) || JSON.parse(JSON.stringify(defaultData));
+        let currentCategory = 'All';
+        let secretTapCount = 0;
+        let secretTapTimer = null;
+
+        function saveData() {
+            localStorage.setItem('raufProDealSiteDataV6', JSON.stringify(appData));
+            renderWebsite();
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+                AOS.init({ once: true, offset: 50 });
+            }, 850);
+        });
+
+        function renderWebsite() {
+            const annBar = document.getElementById('top-announcement-bar');
+            const nav = document.getElementById('main-navbar');
+            const hero = document.getElementById('home');
+            if (appData.announcement.enabled) {
+                annBar.classList.remove('hidden');
+                document.getElementById('announcement-badge').innerText = appData.announcement.badge;
+                document.getElementById('announcement-text').innerText = appData.announcement.text;
+                nav.style.top = '36px';
+                hero.classList.remove('pt-36', 'lg:pt-44');
+                hero.classList.add('pt-44', 'lg:pt-52');
+            } else {
+                annBar.classList.add('hidden');
+                nav.style.top = '0px';
+                hero.classList.remove('pt-44', 'lg:pt-52');
+                hero.classList.add('pt-36', 'lg:pt-44');
+            }
+
+            document.getElementById('site-title').innerText = `${appData.branding.brandName} | All-In-One Courses`;
+            document.getElementById('loader-brand').innerText = appData.branding.brandName.toUpperCase();
+            document.getElementById('nav-brand-name').innerText = appData.branding.brandName;
+            document.getElementById('footer-brand-name').innerText = appData.branding.brandName;
+            document.getElementById('hero-badge').innerText = appData.branding.badge;
+            document.getElementById('hero-title').innerText = appData.branding.heroTitle;
+            document.getElementById('hero-subtitle').innerText = appData.branding.heroSub;
+            document.getElementById('stat-students').innerText = appData.branding.statStudents;
+            document.getElementById('stat-rating').innerText = appData.branding.statRating;
+
+            const heroImg = document.getElementById('hero-circle-pic');
+            const creatorImg = document.getElementById('creator-circle-pic');
+            delete heroImg.dataset.triedAlt;
+            delete heroImg.dataset.triedUrl;
+            delete creatorImg.dataset.triedAlt;
+            delete creatorImg.dataset.triedUrl;
+
+            heroImg.src = appData.circlePic || "rauf.jpg";
+            creatorImg.src = appData.circlePic || "rauf.jpg";
+
+            document.getElementById('creator-name').innerText = appData.creatorName;
+            document.getElementById('creator-bio').innerText = appData.creatorBio;
+            document.getElementById('creator-email-link').innerText = appData.email;
+            document.getElementById('creator-email-link').href = `mailto:${appData.email}`;
+            document.getElementById('section-email-btn').href = `mailto:${appData.email}`;
+            document.getElementById('modal-email-link').href = `mailto:${appData.email}`;
+            document.getElementById('modal-email-link').innerHTML = `<i class="fa-solid fa-envelope text-gold mr-1.5"></i> Email Support (${appData.email})`;
+            document.getElementById('footer-email').innerHTML = `${appData.email} &bull; &copy; 2026 All Rights Reserved.`;
+            document.getElementById('hero-wa-channel-btn').href = appData.waChannel;
+            document.getElementById('section-wa-channel-btn').href = appData.waChannel;
+
+            const filterContainer = document.getElementById('category-filters');
+            let filterHTML = `<button onclick="filterCourses('All')" class="px-5 py-2 rounded-full text-sm font-semibold transition ${currentCategory === 'All' ? 'gold-btn text-dark' : 'bg-card text-gray-300 border border-gray-800 hover:border-gold'}">All Courses</button>`;
+            appData.categories.forEach(cat => {
+                const activeClass = currentCategory === cat ? 'gold-btn text-dark' : 'bg-card text-gray-300 border border-gray-800 hover:border-gold';
+                filterHTML += `<button onclick="filterCourses('${cat}')" class="px-5 py-2 rounded-full text-sm font-semibold transition ${activeClass}">${cat}</button>`;
+            });
+            filterContainer.innerHTML = filterHTML;
+
+            const grid = document.getElementById('courses-grid');
+            const filteredCourses = currentCategory === 'All'
+                ? appData.courses
+                : appData.courses.filter(c => c.category === currentCategory);
+
+            if (filteredCourses.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">No courses in this category yet.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filteredCourses.map(course => `
+                <div class="bg-card rounded-2xl overflow-hidden border border-gray-800 hover:border-gold/60 transition-all duration-300 group flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="relative h-52 overflow-hidden">
+                            <img src="${course.image}" alt="${course.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            ${course.badge ? `<span class="absolute top-4 left-4 bg-dark/90 border border-gold/50 text-gold text-xs font-bold px-3 py-1 rounded-full">${course.badge}</span>` : ''}
+                            <span class="absolute bottom-3 right-3 bg-dark/80 backdrop-blur-md text-gray-200 text-xs px-2.5 py-1 rounded-md border border-gray-700">${course.category}</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-xs text-gold font-medium mb-2"><i class="fa-regular fa-circle-play mr-1"></i> ${course.duration}</p>
+                            <h3 class="font-serif text-xl font-bold text-white mb-2 group-hover:text-gold transition">${course.title}</h3>
+                            <p class="text-gray-400 text-sm line-clamp-2 mb-4">${course.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 border-t border-gray-800/80 flex items-center justify-between">
+                        <div>
+                            <span class="text-2xl font-bold text-white">${course.price}</span>
+                            <span class="text-xs text-gray-500 line-through ml-1">${course.oldPrice}</span>
+                        </div>
+                        <button onclick="openCheckoutModal(${course.id})" class="gold-btn text-dark font-bold text-sm px-5 py-2.5 rounded-xl">
+                            Get Deal
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCourses(category) {
+            currentCategory = category;
+            renderWebsite();
+        }
+
+        function openDirectWhatsApp(e) {
+            e.preventDefault();
+            const msg = encodeURIComponent(`Assalam-o-Alaikum! I want to know more about Rauf Pro Deal Course.`);
+            window.open(`https://wa.me/${appData.whatsapp}?text=${msg}`, '_blank');
+        }
+
+        function openCheckoutModal(courseId) {
+            const course = appData.courses.find(c => c.id === courseId);
+            if (!course) return;
+            document.getElementById('modal-course-title').innerText = course.title;
+            document.getElementById('modal-course-desc').innerText = course.desc;
+            document.getElementById('modal-course-price').innerText = course.price;
+            document.getElementById('modal-course-oldprice').innerText = course.oldPrice;
+            document.getElementById('modal-buy-link').href = course.link;
+
+            const waMessage = encodeURIComponent(`Hello! I want to get "${course.title}" (${course.price}) from Rauf Pro Deal Course.`);
+            document.getElementById('modal-whatsapp-link').href = `https://wa.me/${appData.whatsapp}?text=${waMessage}`;
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Secret Admin Shortcut (Ctrl + Shift + R) + Block common casual inspect/view-source shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'r') {
+                e.preventDefault();
+                openSecretAdminModal();
+                return;
+            }
+            if (
+                e.key === 'F12' ||
+                (e.ctrlKey && e.key.toLowerCase() === 'u') ||
+                (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))
+            ) {
+                e.preventDefault();
+            }
+        });
+
+        function handleSecretTap() {
+            secretTapCount++;
+            clearTimeout(secretTapTimer);
+            if (secretTapCount >= 5) {
+                secretTapCount = 0;
+                openSecretAdminModal();
+                return;
+            }
+            secretTapTimer = setTimeout(() => {
+                secretTapCount = 0;
+            }, 1500);
+        }
+
+        function openSecretAdminModal() {
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (!appData.passwordSet || !appData.password) {
+                document.getElementById('setup-password-view').classList.remove('hidden');
+                document.getElementById('normal-login-view').classList.add('hidden');
+            } else {
+                document.getElementById('setup-password-view').classList.add('hidden');
+                document.getElementById('normal-login-view').classList.remove('hidden');
+                document.getElementById('admin-password-input').value = '';
+                document.getElementById('login-error').classList.add('hidden');
+            }
+        }
+
+        function closeAdminLogin() {
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleFirstPasswordSetup(e) {
+            e.preventDefault();
+            const p1 = document.getElementById('create-admin-pass').value.trim();
+            const p2 = document.getElementById('confirm-admin-pass').value.trim();
+            const err = document.getElementById('setup-error');
+
+            if (p1.length < 4) {
+                err.innerText = "Password kam se kam 4 characters ka rakhein.";
+                err.classList.remove('hidden');
+                return;
+            }
+            if (p1 !== p2) {
+                err.innerText = "Dono passwords match nahi kar rahe!";
+                err.classList.remove('hidden');
+                return;
+            }
+
+            appData.password = p1;
+            appData.passwordSet = true;
+            saveData();
+            closeAdminLogin();
+            openAdminDashboard();
+            alert("Aapka custom password set ho gaya hai!");
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const entered = document.getElementById('admin-password-input').value;
+            if (entered === appData.password) {
+                closeAdminLogin();
+                openAdminDashboard();
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function openAdminDashboard() {
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+            populateAdminForms();
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            renderWebsite();
+        }
+
+        function switchAdminTab(tabId) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-gold', 'text-dark', 'font-bold');
+                btn.classList.add('bg-card', 'text-gray-300');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-card', 'text-gray-300');
+            activeBtn.classList.add('bg-gold', 'text-dark', 'font-bold');
+        }
+
+        function populateAdminForms() {
+            document.getElementById('ann-enabled').checked = appData.announcement.enabled;
+            document.getElementById('ann-badge').value = appData.announcement.badge;
+            document.getElementById('ann-text').value = appData.announcement.text;
+
+            const catSelect = document.getElementById('c-category');
+            catSelect.innerHTML = appData.categories.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+
+            document.getElementById('admin-course-list').innerHTML = appData.courses.map(c => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-dark p-4 rounded-xl border border-gray-800 gap-4">
+                    <div>
+                        <span class="text-xs text-gold font-semibold">${c.category}</span>
+                        <h4 class="text-white font-bold">${c.title} <span class="text-gold ml-2">(${c.price})</span></h4>
+                    </div>
+                    <button onclick="deleteCourse(${c.id})" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 px-4 py-2 rounded-lg text-xs font-semibold">
+                        <i class="fa-solid fa-trash mr-1"></i> Delete
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-category-list').innerHTML = appData.categories.map((cat, idx) => `
+                <div class="flex items-center justify-between bg-dark px-4 py-3 rounded-xl border border-gray-800">
+                    <span class="text-white text-sm font-medium">${cat}</span>
+                    <button onclick="deleteCategory(${idx})" class="text-red-400 hover:text-red-300 text-xs">
+                        <i class="fa-solid fa-trash"></i> Remove
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('set-circle-pic').value = appData.circlePic;
+            document.getElementById('set-email').value = appData.email;
+            document.getElementById('set-whatsapp').value = appData.whatsapp;
+            document.getElementById('set-wa-channel').value = appData.waChannel;
+            document.getElementById('set-creator-bio').value = appData.creatorBio;
+
+            document.getElementById('set-brand').value = appData.branding.brandName;
+            document.getElementById('set-badge').value = appData.branding.badge;
+            document.getElementById('set-hero-title').value = appData.branding.heroTitle;
+            document.getElementById('set-hero-sub').value = appData.branding.heroSub;
+        }
+
+        function handleCircleImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                document.getElementById('set-circle-pic').value = event.target.result;
+                appData.circlePic = event.target.result;
+                saveData();
+                alert('Aapki circle picture upload aur update ho gayi hai!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveAnnouncement(e) {
+            e.preventDefault();
+            appData.announcement.enabled = document.getElementById('ann-enabled').checked;
+            appData.announcement.badge = document.getElementById('ann-badge').value.trim();
+            appData.announcement.text = document.getElementById('ann-text').value.trim();
+            saveData();
+            alert('Top Live Offer / Launch message updated!');
+        }
+
+        function addCourse(e) {
+            e.preventDefault();
+            const newCourse = {
+                id: Date.now(),
+                title: document.getElementById('c-title').value,
+                category: document.getElementById('c-category').value,
+                price: document.getElementById('c-price').value,
+                oldPrice: document.getElementById('c-oldprice').value,
+                image: document.getElementById('c-image').value,
+                link: document.getElementById('c-link').value,
+                badge: document.getElementById('c-badge').value,
+                duration: document.getElementById('c-duration').value,
+                desc: document.getElementById('c-desc').value
+            };
+            appData.courses.unshift(newCourse);
+
+            appData.announcement.enabled = true;
+            appData.announcement.badge = "NEW COURSE LAUNCH";
+            appData.announcement.text = `🚀 NEW COURSE LIVE: "${newCourse.title}" — Special Deal ${newCourse.price}!`;
+
+            saveData();
+            populateAdminForms();
+            e.target.reset();
+            alert('Course publish ho gaya aur upar live launch banner bhi update ho gaya!');
+        }
+
+        function deleteCourse(id) {
+            if (confirm('Delete this course?')) {
+                appData.courses = appData.courses.filter(c => c.id !== id);
+                saveData();
+                populateAdminForms();
+            }
+        }
+
+        function addCategory(e) {
+            e.preventDefault();
+            const cat = document.getElementById('new-category-name').value.trim();
+            if (cat && !appData.categories.includes(cat)) {
+                appData.categories.push(cat);
+                saveData();
+                populateAdminForms();
+                e.target.reset();
+            }
+        }
+
+        function deleteCategory(index) {
+            if (confirm('Remove this category?')) {
+                appData.categories.splice(index, 1);
+                saveData();
+                populateAdminForms();
+            }
+        }
+
+        function saveProfileAndWhatsApp(e) {
+            e.preventDefault();
+            appData.circlePic = document.getElementById('set-circle-pic').value.trim();
+            appData.email = document.getElementById('set-email').value.trim();
+            appData.whatsapp = document.getElementById('set-whatsapp').value.trim();
+            appData.waChannel = document.getElementById('set-wa-channel').value.trim();
+            appData.creatorBio = document.getElementById('set-creator-bio').value.trim();
+            saveData();
+            alert('Circle picture, WhatsApp Contact, Channel aur Email save ho gaye!');
+        }
+
+        function updateAdminPassword(e) {
+            e.preventDefault();
+            const newPass = document.getElementById('new-admin-pass').value.trim();
+            if (newPass.length < 4) {
+                alert('Password kam se kam 4 characters ka hona chahiye.');
+                return;
+            }
+            appData.password = newPass;
+            appData.passwordSet = true;
+            saveData();
+            e.target.reset();
+            alert('Naya password save ho gaya!');
+        }
+
+        function saveBrandingSettings(e) {
+            e.preventDefault();
+            appData.branding.brandName = document.getElementById('set-brand').value.trim();
+            appData.branding.badge = document.getElementById('set-badge').value.trim();
+            appData.branding.heroTitle = document.getElementById('set-hero-title').value.trim();
+            appData.branding.heroSub = document.getElementById('set-hero-sub').value.trim();
+            saveData();
+            alert('Brand aur Hero text update ho gaya!');
+        }
+
+        function resetToDefault() {
+            if (confirm('Kya aap default demo data reset karna chahte hain?')) {
+                localStorage.removeItem('raufProDealSiteDataV6');
+                appData = JSON.parse(JSON.stringify(defaultData));
+                saveData();
+                populateAdminForms();
+                alert('Default data restore ho gaya.');
+            }
+        }
+
+        renderWebsite();
+    </script>
+</body>
+</html>
 
